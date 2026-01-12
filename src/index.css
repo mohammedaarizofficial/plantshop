@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: white;
+}
+
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  color:black;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/*Carousel*/
+
+/* Ensure images are consistent */
+.carousel-img {
+  height: 75vh;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Caption container */
+.custom-caption {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 600px;
+}
+
+/* Prevent caption overlap */
+.carousel-caption {
+  bottom: 15%;
+}
+
+/* Text colors */
+.carousel-title {
+  color: #eaffea;
+  font-weight: 700;
+}
+
+.carousel-text {
+  color: #c8facc;
+  font-size: 1.1rem;
+}
+
+/* Button wrapper prevents overlap */
+.carousel-btn-wrapper {
+  margin-top: 1rem;
+}
+
+/* High-contrast button */
+.carousel-btn {
+  background-color: #00c853; /* bright green */
+  color: #000;
+  border: none;
+  padding: 0.75rem 2.2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.carousel-btn:hover {
+  background-color: #00a844;
+  color: #fff;
+}
+
+/* Visible arrows */
+.control-icon {
+  filter: invert(1);
+}
+
+/* Indicators visibility */
+.carousel-indicators button {
+  background-color: #ffffff;
+}
+
+/* Make carousel control buttons circular */
+.custom-carousel-control {
+  width: 55px;
+  height: 55px;
+  background-color: rgba(0, 0, 0, 0.6); /* grey background */
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 1; /* always visible */
+}
+
+/* Center arrows inside circle */
+.custom-carousel-control .carousel-control-prev-icon,
+.custom-carousel-control .carousel-control-next-icon {
+  color:#fff;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* --- Carousel control buttons (FULL FIX) --- */
+
+/* Force correct positioning */
+.carousel-control-prev.custom-carousel-control,
+.carousel-control-next.custom-carousel-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  background-color: rgba(99, 96, 96, 0.75); /* dark background */
+  border-radius: 50%;
+  opacity: 1;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Left & right spacing */
+.carousel-control-prev.custom-carousel-control {
+  left: 20px;
+}
+
+.carousel-control-next.custom-carousel-control {
+  right: 20px;
+}
+
+/* White arrows */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Hover effect */
+.carousel-control-prev.custom-carousel-control:hover,
+.carousel-control-next.custom-carousel-control:hover {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* Active nav pill (plant theme) */
+.plant-active {
+  background-color: #2e7d32 !important;
+  color: #ffffff !important;
+}
+
+/* Hover effect */
+.nav-link:hover {
+  background-color: #e8f5e9;
+  color: #1b5e20 !important;
+}
+
+/* Brand styling */
+.navbar-brand {
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+}
+
+/* Navbar shadow refinement */
+.navbar {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+/* FIX: Tailwind vs Bootstrap navbar collapse conflict */
+@media (min-width: 992px) {
+  .plant-navbar .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+  }
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
